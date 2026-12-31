@@ -2,12 +2,10 @@
 
 <img src="team.png" width="140" alt="Three CoSyCast agents">
 
-# CoSyCast
-
-**Benchmarking and Predicting Collective Synergy under Aggregate Feedback via Semantic Modeling of LLM Reasoning**
+# CoSyCast: Benchmarking and Predicting Collective Synergy of LLMs under Aggregate Feedback with Semantic Modeling
 
 **Boxuan Wang · Zhuoyun Li · Xiaowei Huang · Yi Dong**  
-School of Computer Science and Informatics
+School of Computer Science and Informatics, University of Liverpool
 
 *Paper preprint coming soon*
 
