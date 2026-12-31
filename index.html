@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoSyCast · Predicting collective synergy from LLM reasoning</title>
+<meta name="description" content="CoSyBench, CoSyIndex and CoSySelect. Explore a recorded coordination game, study the results and reproduce the experiments.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="CoSyCast · Benchmarking and predicting collective synergy">
+<meta property="og:description" content="Can the first three rounds of an LLM team's reasoning predict how it will coordinate later?">
+<meta property="og:image" content="https://boxuanwang28.github.io/CoSyCast-Project/figure-2.png">
+<link rel="icon" href="agent.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="project.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.09 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07a4.5 4.5 0 0 1 1.19 3.11c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="expandicon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><img src="agent.png" alt="" width="35" height="37">CoSyCast</a>
+<div class="menu"><a href="#framework">Framework</a><a href="#game">Game replay</a><a href="#results">Results</a><a href="#usage">Quick start</a></div>
+<a class="gh" href="https://github.com/boxuanwang28/CoSyCast-Project" aria-label="CoSyCast on GitHub"><svg><use href="#git"/></svg><span>GitHub</span></a>
+</nav></header>
+<main id="main">
+<div class="hero">
+<div class="wrap">
+<div class="headline"><img src="team.png" width="130" height="80" alt=""><h1>CoSy<span>Cast</span><span class="sr">: Benchmarking and Predicting Collective Synergy under Aggregate Feedback via Semantic Modeling of LLM Reasoning</span></h1></div>
+<p class="title" aria-hidden="true">Benchmarking and Predicting Collective Synergy under Aggregate Feedback via Semantic Modeling of LLM Reasoning</p>
+<p class="status"><svg><use href="#paper"/></svg>Paper preprint coming soon</p>
+<div class="buttons"><a class="btn solid" href="CoSyCast.zip" download><svg><use href="#download"/></svg>Code &amp; data</a>
+<a class="btn" href="#game">Replay a game <svg><use href="#arrow"/></svg></a></div>
+</div></div>
+<section class="wrap" id="framework">
+<div class="section-top"><h2>How CoSyCast works</h2><div class="tools"><button id="expand"><svg><use href="#expandicon"/></svg>Enlarge</button><a href="figure-2.pdf"><svg><use href="#paper"/></svg>PDF</a></div></div>
+<p class="intro">Can we predict how well a team will coordinate from its first three rounds of reasoning? CoSyCast learns from the relationships between agents’ statements and uses its predictions to choose which opening to continue.</p>
+<figure><button class="visual" id="openfig" aria-label="Enlarge Figure 2"><img src="figure-2.png" alt="Figure 2. CoSyBench generates coordination tasks. CoSyIndex learns from semantic entropy matrices and late synergy labels. CoSySelect scores candidate openings and continues the highest-scoring one." width="3100" height="1397"></button>
+<figcaption><b>Figure 2.</b> From benchmark construction to prediction and test-time selection.</figcaption></figure>
+<div class="stages">
+<article><div class="heading"><span>A</span><h3>CoSyBench</h3></div><p>Ten agents make private decisions. Each round, everyone receives the same signal about the total. The benchmark covers 450 questions across 15 task families.</p></article>
+<article><div class="heading"><span>B</span><h3>CoSyIndex</h3></div><p>We compare the four statements in each agent’s reasoning to form a semantic entropy matrix. A predictor learns to estimate later synergy with auxiliary supervision from individual model scores.</p></article>
+<article><div class="heading"><span>C</span><h3>CoSySelect</h3></div><p>For the same team and question, we generate several three-round openings. We score each before the third feedback signal and continue only the highest-scoring one.</p></article>
+</div>
+</section>
+<div class="tint"><section class="wrap split" id="game">
+<div class="explain"><p class="kicker">Recorded game</p><h2>How many berth slots should each agent reserve?</h2>
+<p>A small harbor is preparing for returning ships. Each agent chooses a number from 0 to 50. Together, they must match a hidden target.</p><p>Agents see only their own choices and a shared signal. The replay reveals the private actions, total and target so you can follow the team’s adjustments.</p>
+<p class="detail">Qwen3-235B · Batch 1 · <code>port_logistics_16</code></p>
+</div>
+<div class="player">
+<div class="playtop"><b id="round">Round 1 of 12</b><span id="signal">Oversupply</span></div>
+<div id="actions" aria-label="Private actions by agent"></div>
+<div class="totals"><div>Team total <strong id="total"></strong></div><div>Hidden target <strong id="target"></strong></div><div>Absolute error <strong id="error"></strong></div></div>
+<div class="timeline"><button aria-label="Previous round" id="prev"><svg><use href="#arrow"/></svg></button><input type="range" id="slider" min="1" max="12" value="1" aria-label="Round"><button aria-label="Next round" id="next"><svg><use href="#arrow"/></svg></button></div>
+<output id="note" for="slider" aria-live="polite"></output>
+</div></section></div>
+<section class="wrap" id="results">
+<p class="kicker">Experiments</p><h2>What the experiments show</h2>
+<p class="intro">Macro-S measures how much the group’s current state tells us about its next state beyond what individual agents predict separately. Final error measures how far the team’s last total differs from the target.</p>
+<div class="finding split"><div><p class="lab">RQ1 &nbsp; / &nbsp; Measurement</p><h3>Stronger individual scores tend to accompany higher synergy.</h3><p>Across 13 teams, SciCode has the strongest correlation with Macro-S. The two measures order 66 of 78 team pairs the same way. Across five batches, the original 12 teams also show stable rankings (Kendall’s <i>W</i> = 0.933).</p></div>
+<div class="chart"><h4>Correlation with Macro-S <small>Pearson’s <i>r</i></small></h4>
+<div class="bar"><span>GPQA-Diamond</span><div><i style="width:67.8%"></i></div><b>0.678</b></div>
+<div class="bar"><span>HLE</span><div><i style="width:56.8%"></i></div><b>0.568</b></div>
+<div class="bar best"><span>SciCode</span><div><i style="width:77.2%"></i></div><b>0.772</b></div>
+<p class="detail">Table 2 · Five batches of 60 questions per team</p></div>
+</div>
+<div class="finding split"><div><p class="lab">RQ2 &nbsp; / &nbsp; Prediction</p><h3>Early reasoning becomes more informative as teams adapt.</h3><p>Prediction error falls with each additional round of reasoning. In a separate comparison on held-out questions from 12 known teams, CoSyIndex raises the correlation with later synergy from 0.738 for raw entropy to 0.877.</p></div>
+<div class="chart"><h4>Prediction error <small>Mean absolute error in bits ↓</small></h4>
+<table><thead><tr><th>Input</th><th>Residual MLP</th></tr></thead><tbody>
+<tr><td>Numeric baseline</td><td>0.08391</td></tr><tr><td>+ Round 1</td><td>0.08504</td></tr><tr><td>+ Rounds 1–2</td><td>0.08337</td></tr><tr class="hl"><td>+ Rounds 1–3</td><td>0.08197</td></tr></tbody></table>
+<p class="detail">Table 3A · Ten held-out task families · Qwen3.5-35B</p></div>
+</div>
+<div class="finding final"><p class="lab">RQ3 &nbsp; / &nbsp; Test-time selection</p><h3>Choosing an opening reduced final error by 12.38% on average.</h3>
+<p>All six teams had lower mean error than random selection with the recorded tie breaks. Mistral Small 24B and Qwen3-235B accounted for most of the reduction. Both came closer to the target, but only Qwen3-235B also improved its Macro-S.</p>
+<div class="tablebox" tabindex="0" aria-label="Selection results by team, horizontally scrollable on narrow screens">
+<table class="comparison"><thead><tr><th>Team</th><th>Random-10 ↓</th><th>CoSyIndex ↓</th><th>Error reduction ↑</th></tr></thead>
+<tbody>
+<tr><td>Llama 3.1 8B</td><td>170.88 <span>± 5.69</span></td><td>169.60 <span>± 9.15</span></td><td>0.75%</td></tr>
+<tr><td>Mistral Small 24B</td><td>28.03 <span>± 3.58</span></td><td>20.43 <span>± 2.50</span></td><td>27.09%</td></tr>
+<tr><td>Qwen3.5-35B</td><td>77.78 <span>± 8.31</span></td><td>73.92 <span>± 22.54</span></td><td>4.96%</td></tr>
+<tr><td>Qwen3-Next-80B</td><td>33.93 <span>± 3.12</span></td><td>31.63 <span>± 3.44</span></td><td>6.77%</td></tr>
+<tr><td>Qwen3-235B</td><td>7.31 <span>± 0.61</span></td><td>4.93 <span>± 1.51</span></td><td>32.48%</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>2.86 <span>± 0.30</span></td><td>2.80 <span>± 0.85</span></td><td>2.21%</td></tr>
+</tbody></table></div>
+<p class="detail"><b>Table 4.</b> Final absolute error, mean ± sample SD of two 15-question batches. Random-10 averages all ten outcomes per question. The headline averages the six team-level percentage reductions equally.</p>
+<a class="csv" href="table-4.csv" download>Download Table 4 (CSV) ↓</a><details><summary>Why the paper and the quick replay differ</summary><p>The paper uses updated runs for Llama 3.1 8B and Qwen3.5-35B. The quick replay retains the original pools, with −1.59% and −14.00% reductions respectively. The 30 questions and one opening per pool appeared in training. Tie breaking matters. For Terra, averaging over tied winners changes the reduction from +2.21% to −9.08%. See the RQ3 section in the package README for the run definitions.</p></details>
+</div>
+</section>
+<div class="tint"><section id="usage" class="wrap">
+<p class="kicker">Quick start</p><h2>Run CoSyCast locally</h2>
+<p class="intro">Download and unzip the package, then open a terminal in <code>CoSyCast/</code>. The cached replay runs on a CPU with Python 3.12 and NumPy 2.1.3. It needs no API key, GPU or live model calls.</p>
+<div class="buttons"><a class="btn solid" href="CoSyCast.zip" download><svg><use href="#download"/></svg>Code &amp; data · 23.4 MiB</a><a class="btn" href="questions.jsonl" download>450 questions <svg><use href="#download"/></svg></a><a class="btn" href="answer_key.json" download>Answer key <svg><use href="#download"/></svg></a></div>
+<div class="setup"><div><h3>1. Validate and replay</h3><p>These Linux commands check the benchmark, load the saved predictors and replay the original selection pools. Keep the answer key with the scorer.</p></div>
+<div class="shell"><button class="copy"><svg><use href="#copy"/></svg><span>Copy</span></button><pre><code>python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m cosybench validate
+python -m tools.replay --quick</code></pre></div></div>
+<div class="setup"><div><h3>2. Try a game and score openings</h3><p>Inspect a prompt, run a scripted batch, score it and select an opening from a recorded pool. The full replay uses a C++17 compiler available as <code>g++</code> and writes to <code>results/</code>.</p></div>
+<div class="shell"><button class="copy"><svg><use href="#copy"/></svg><span>Copy</span></button><pre><code>python -m cosybench prompt --rep 1 --index 0
+python -m cosybench demo --rep 1 --out runs/demo --save-statements
+python -m cosybench score runs/demo/run-1.jsonl
+python -m rq3.select
+
+# Optional full replay
+python -m tools.replay --workers 4</code></pre></div></div>
+</section></div>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="agent.png" width="32" height="34" alt="">CoSyCast</a><a href="https://github.com/boxuanwang28/CoSyCast-Project">GitHub repository ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="zoom" aria-label="Figure 2, enlarged"><div class="tools"><b>Figure 2</b><a href="figure-2.pdf">Open PDF ↗</a><button id="close">Close ×</button></div><div class="pan" tabindex="0"><img src="figure-2.png" alt="CoSyBench, CoSyIndex and CoSySelect framework in detail"></div></dialog>
+</body></html>

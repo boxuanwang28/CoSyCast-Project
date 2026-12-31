@@ -1,0 +1,7 @@
+team,random_mean,random_sd,selected_mean,selected_sd,error_reduction_pct
+Llama 3.1 8B,170.88,5.69,169.60,9.15,0.75
+Mistral Small 24B,28.03,3.58,20.43,2.50,27.09
+Qwen3.5-35B,77.78,8.31,73.92,22.54,4.96
+Qwen3-Next-80B,33.93,3.12,31.63,3.44,6.77
+Qwen3-235B,7.31,0.61,4.93,1.51,32.48
+GPT-6.1 Terra,2.86,0.30,2.80,0.85,2.21
