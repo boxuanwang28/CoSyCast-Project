@@ -13,7 +13,7 @@ School of Computer Science and Informatics, University of Liverpool
 
 </div>
 
-Can we predict how well a team will coordinate from the first three rounds of its reasoning? CoSyCast connects a benchmark, a learned predictor and a test-time selector. Agents make private decisions and receive only a shared signal about whether their total falls below, matches or exceeds a hidden target.
+Can we predict how well a team will coordinate from its early-stage reasoning? CoSyCast connects a benchmark, a learned predictor and a test-time selector. Agents make private decisions and receive only a shared signal about whether their total falls below, matches or exceeds a hidden target.
 
 [![Figure 2. CoSyCast from task generation to test-time selection.](figure-2.png)](figure-2.pdf)
 
