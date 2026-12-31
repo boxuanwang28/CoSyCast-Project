@@ -6,6 +6,9 @@
 
 **Benchmarking and Predicting Collective Synergy under Aggregate Feedback via Semantic Modeling of LLM Reasoning**
 
+**Boxuan Wang · Zhuoyun Li · Xiaowei Huang · Yi Dong**  
+School of Computer Science and Informatics
+
 *Paper preprint coming soon*
 
 [Project page](https://boxuanwang28.github.io/CoSyCast-Project/) · [Code and data](https://github.com/boxuanwang28/CoSyCast-Project/raw/refs/heads/main/CoSyCast.zip) · [Replay a game](https://boxuanwang28.github.io/CoSyCast-Project/#game) · [Quick start](#quick-start)

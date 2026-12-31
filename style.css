@@ -25,6 +25,10 @@ h1,h2,h3,h4,p,figure,pre{margin:0}
 h1{font-size:clamp(60px,7.4vw,96px);line-height:1.08;letter-spacing:-.068em}
 h1 span:first-child{color:var(--blue)}
 .title{font-weight:700;font-size:clamp(23px,2.42vw,32px);line-height:1.24;letter-spacing:-.035em;color:#1d3656;text-wrap:balance;max-width:950px;margin:20px auto 0}
+.byline{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.3vw,32px);padding:0;list-style:none;margin:20px auto 0;font-size:clamp(17px,1.45vw,20px);font-weight:700;color:var(--blue);letter-spacing:-.02em;line-height:1.4}
+.byline li{white-space:nowrap}
+.affiliation{margin:5px auto 0;font-size:17px;color:var(--muted);line-height:1.45;text-wrap:balance}
+@media(max-width:610px){.byline{display:grid;grid-template-columns:repeat(2,max-content);gap:5px 20px;font-size:16px;margin-top:17px}.affiliation{font-size:15px;margin-top:9px}}
 .status{justify-content:center;gap:7px;color:var(--muted);font-size:16px;margin:18px 0 24px}.status svg{width:17px;color:var(--blue)}
 .buttons{gap:12px;flex-wrap:wrap}.hero .buttons{justify-content:center}
 .btn{font-size:15px;font-weight:700;justify-content:center;padding:12px 20px;line-height:1.45;gap:10px;background:#fff;border:1px solid #c8d6e9;border-radius:11px;box-shadow:0 2px 3px #1c39680a}
